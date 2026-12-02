@@ -5,7 +5,7 @@ import { useDataStore } from '../context/DataStoreContext';
 export const ClinicLogoMark: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   let nameAr = 'نوديسك كلينك';
   let nameEn = 'NODISC Clinic';
-  let logo = '/assets/full_logo.jpg';
+  let logo = '/assets/clinic_logo.png';
 
   try {
     const dataStore = useDataStore();

@@ -101,7 +101,7 @@ export default function Header({ onToggleMobileDrawer }) {
         <Link to="/" className="flex items-center gap-3 group focus:outline-none">
           <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-primary-700 to-secondary-500 p-0.5 shadow-md shadow-primary-900/10 group-hover:scale-105 transition-transform duration-300 shrink-0">
             <img 
-              src="/assets/full_logo.jpg" 
+              src="/assets/clinic_logo.png" 
               alt="Logo" 
               className="w-full h-full object-cover rounded-[14px]"
               onError={(e) => {

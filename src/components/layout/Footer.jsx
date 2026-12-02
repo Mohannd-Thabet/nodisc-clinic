@@ -28,7 +28,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl overflow-hidden bg-primary-700 p-0.5 shrink-0 shadow-md shadow-primary-900/30">
                 <img 
-                  src="/assets/full_logo.jpg" 
+                  src="/assets/clinic_logo.png" 
                   alt="Logo" 
                   className="w-full h-full object-cover rounded-[14px]"
                   onError={(e) => {
