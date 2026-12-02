@@ -27,11 +27,11 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-400 via-primary-500 to-gold-400 p-[2px] shrink-0 shadow-md shadow-primary-900/30">
-                <div className="w-full h-full bg-white rounded-[14px] p-1 flex items-center justify-center overflow-hidden">
+                <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden">
                   <img 
                     src="/assets/clinic_logo.png" 
                     alt="Logo" 
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain scale-125"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}

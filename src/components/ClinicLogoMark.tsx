@@ -21,11 +21,11 @@ export const ClinicLogoMark: React.FC<{ compact?: boolean }> = ({ compact = fals
   return (
     <span className="inline-flex items-center gap-3 shrink-0">
       <span className="relative w-11 h-11 rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-400 via-primary-500 to-gold-400 p-[2px] shadow-md shadow-slate-900/10 shrink-0">
-        <span className="w-full h-full bg-white rounded-[14px] p-1 flex items-center justify-center overflow-hidden">
+        <span className="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden">
           <img
             src={logo}
             alt={nameAr}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain scale-125"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
