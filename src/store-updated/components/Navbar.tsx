@@ -160,15 +160,6 @@ export function Navbar({
 
           {/* Left Controls (matching screenshot's exact icons & green circular badges) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Back to Clinic Button */}
-            <a
-              href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#006464]/30 bg-[#006464]/10 px-2.5 sm:px-3 text-xs font-extrabold text-[#006464] transition-all hover:bg-[#006464] hover:text-white active:scale-95"
-              title="العودة للعيادة"
-            >
-              <span>العودة للعيادة</span>
-            </a>
-
             {/* Mobile search toggle */}
             <button
               type="button"

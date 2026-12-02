@@ -562,30 +562,29 @@ export function StoreFooter({
             </div>
           </div>
 
-          {/* Developer & Designer Credit */}
-          <div className="mt-4 border-t border-white/10 pt-3.5 text-center space-y-2">
+          {/* Developer & Designer Credit (padded above mobile bottom nav & high contrast) */}
+          <div className="mt-4 border-t border-white/15 pt-4 pb-24 md:pb-4 text-center space-y-3">
             <div>
               <a
                 href="/"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#6CBE45] px-4 py-1.5 text-xs font-extrabold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-[#6CBE45] px-4 py-2 text-xs font-extrabold text-white border border-white/20 transition-colors"
               >
                 <span>العودة للعيادة</span>
               </a>
             </div>
-            <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#98A2B3]">
-              <span>تصميم وبرمجة:</span>
-              <span className="font-extrabold text-white">م/مهند البحيري</span>
-              <span aria-hidden="true">•</span>
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 rounded-2xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs sm:text-sm text-white shadow-sm">
+              <span className="text-slate-200 font-semibold">تصميم وبرمجة:</span>
+              <span className="font-black text-white">م/مهند البحيري</span>
               <a
                 href="tel:+967777319732"
-                className="inline-flex items-center gap-1 font-bold text-[#6CBE45] transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#6CBE45] hover:bg-[#039d55] px-3 py-1 font-extrabold text-white shadow-sm transition-colors"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span dir="ltr" className="font-tabular">
                   +967 777319732
                 </span>
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </footer>
