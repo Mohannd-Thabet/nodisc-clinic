@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Banknote,
   Clock,
@@ -39,7 +39,7 @@ const POLICY_DOCS: PolicyDoc[] = [
   {
     key: 'privacy',
     title: 'سياسة الخصوصية وحماية البيانات',
-    subtitle: 'نلتزم في نودسيك كلينك بحماية سرية بياناتك الصحية والشخصية بأعلى المعايير.',
+    subtitle: 'نلتزم في متجر نوديسك بحماية سرية بياناتك الصحية والشخصية بأعلى المعايير.',
     updatedAt: 'آخر تحديث: 2026',
     sections: [
       {
@@ -119,7 +119,7 @@ const POLICY_DOCS: PolicyDoc[] = [
   {
     key: 'terms',
     title: 'الشروط والأحكام',
-    subtitle: 'القواعد المنظمة لاستخدام متجر نودسيك كلينك والطلب الإلكتروني.',
+    subtitle: 'القواعد المنظمة لاستخدام متجر متجر نوديسك والطلب الإلكتروني.',
     updatedAt: 'آخر تحديث: 2026',
     sections: [
       {
@@ -162,7 +162,7 @@ const POLICY_DOCS: PolicyDoc[] = [
   {
     key: 'faq',
     title: 'الأسئلة الشائعة',
-    subtitle: 'إجابات سريعة لأكثر الاستفسارات شيوعاً من عملاء نودسيك كلينك.',
+    subtitle: 'إجابات سريعة لأكثر الاستفسارات شيوعاً من عملاء متجر نوديسك.',
     updatedAt: 'آخر تحديث: 2026',
     sections: [
       {
@@ -187,14 +187,14 @@ const POLICY_DOCS: PolicyDoc[] = [
   },
   {
     key: 'about',
-    title: 'من نحن — نودسيك كلينك',
+    title: 'من نحن — متجر نوديسك',
     subtitle: 'وجهتك الموثوقة للأدوية المعتمدة ومستحضرات التجميل والرعاية الصيدلانية.',
-    updatedAt: 'نودسيك كلينك © 2026',
+    updatedAt: 'متجر نوديسك © 2026',
     sections: [
       {
         heading: 'رؤيتنا ورسالتنا',
         points: [
-          'في نودسيك كلينك نجمع بين الصيدلية الحديثة والخدمات الصحية الرقمية لتوفير أدوية أصلية، مستلزمات طبية دقيقة، ومنتجات عناية موثوقة.',
+          'في متجر نوديسك نجمع بين الصيدلية الحديثة والخدمات الصحية الرقمية لتوفير أدوية أصلية، مستلزمات طبية دقيقة، ومنتجات عناية موثوقة.',
           'يشرف على الطلبات والوصفات فريق صيدلاني مؤهل لتقديم الإرشاد الدوائي الدقيق وضمان تجربة تسوق آمنة وسريعة.',
         ],
       },
@@ -280,13 +280,13 @@ export function StoreFooter({
               <div className="flex items-center gap-3">
                 <img
                   src="/assets/aistudio/file_00000000635c8211a409b399c126ff23_392bc3ef.png"
-                  alt="شعار نودسيك كلينك"
+                  alt="شعار متجر نوديسك"
                   referrerPolicy="no-referrer"
                   className="h-11 w-11 rounded-xl bg-white p-0.5 object-contain shadow-sm"
                 />
                 <div>
                   <span className="block text-lg font-black text-white">
-                    نودسيك كلينك
+                    متجر نوديسك
                   </span>
                   <span className="block text-[11px] font-bold text-[#6CBE45]">
                     صيدلية ورعاية صحية متكاملة
@@ -383,7 +383,7 @@ export function StoreFooter({
                     onClick={() => setActivePolicyKey('about')}
                     className="transition-colors hover:text-[#6CBE45]"
                   >
-                    من نحن — نودسيك كلينك
+                    من نحن — متجر نوديسك
                   </button>
                 </li>
               </ul>
@@ -486,7 +486,7 @@ export function StoreFooter({
                 <li className="flex items-center gap-2">
                   <Mail className="h-4 w-4 shrink-0 text-[#6CBE45]" />
                   <span dir="ltr" className="font-tabular">
-                    care@nodsecclinic.com
+                    info@nodsecclinic.com
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
@@ -532,7 +532,7 @@ export function StoreFooter({
           {/* Bottom Copyright & Policy Links */}
           <div className="pt-5 flex flex-col items-center justify-between gap-3 text-center sm:flex-row">
             <p className="text-xs text-[#EAECF0]">
-              حقوق الطبع والنشر محفوظة لدى نودسيك كلينك للأدوية والمستلزمات
+              حقوق الطبع والنشر محفوظة لدى متجر نوديسك للأدوية والمستلزمات
               الطبية © 2026
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-bold text-[#98A2B3]">
@@ -563,18 +563,26 @@ export function StoreFooter({
           </div>
 
           {/* Developer & Designer Credit */}
-          <div className="mt-4 border-t border-white/10 pt-3.5 text-center">
+          <div className="mt-4 border-t border-white/10 pt-3.5 text-center space-y-2">
+            <div>
+              <a
+                href="/"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#6CBE45] px-4 py-1.5 text-xs font-extrabold text-white transition-colors"
+              >
+                <span>العودة للعيادة</span>
+              </a>
+            </div>
             <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#98A2B3]">
-              <span>تطوير وتصميم:</span>
-              <span className="font-extrabold text-white">نشوان الشرعبي</span>
+              <span>تصميم وبرمجة:</span>
+              <span className="font-extrabold text-white">م/مهند البحيري</span>
               <span aria-hidden="true">•</span>
               <a
-                href="tel:+967784392285"
+                href="tel:+967777319732"
                 className="inline-flex items-center gap-1 font-bold text-[#6CBE45] transition-colors hover:text-white"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span dir="ltr" className="font-tabular">
-                  784392285
+                  +967 777319732
                 </span>
               </a>
             </p>
@@ -633,7 +641,7 @@ export function StoreFooter({
                         : 'bg-[#F7F8FA] text-[#475467] hover:bg-[#E9F5E3] hover:text-[#006464]'
                     }`}
                   >
-                    {doc.title.replace(' — نودسيك كلينك', '')}
+                    {doc.title.replace(' — متجر نوديسك', '')}
                   </button>
                 );
               })}

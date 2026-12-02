@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import {
   X,
   Heart,
@@ -377,7 +377,7 @@ export function AccountModal({
                 {customer.loggedIn ? `مرحباً، ${customer.name}` : 'تسجيل الدخول / حسابي'}
               </h2>
               <p className="text-xs text-[#667085]">
-                إدارة بيانات التوصيل وسجل طلبات نودسيك كلينك
+                إدارة بيانات التوصيل وسجل طلبات متجر نوديسك
               </p>
             </div>
           </div>

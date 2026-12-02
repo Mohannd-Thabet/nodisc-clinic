@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+﻿import { useState, type ChangeEvent } from 'react';
 import {
   Check,
   Copy,
@@ -26,138 +26,57 @@ export const WALLET_OPTIONS: WalletOption[] = [
     shortName: 'الكريمي حاسب',
     fullName: 'الكريمي حاسب — بنك الكريمي للتمويل الأصغر',
     accountNumber: '784545908',
-    beneficiary: 'نودسيك كلينك — مبيعات المتجر',
+    beneficiary: 'متجر نوديسك — مبيعات المتجر',
   },
   {
     id: 'jawali',
     shortName: 'محفظة جوالي',
     fullName: 'محفظة جوالي — Jawali',
     accountNumber: '772070207',
-    beneficiary: 'نودسيك كلينك — مبيعات المتجر',
+    beneficiary: 'متجر نوديسك — مبيعات المتجر',
   },
   {
     id: 'jeeb',
     shortName: 'محفظة جيب',
     fullName: 'محفظة جيب — Jeeb (بنك التضامن)',
     accountNumber: '772070207',
-    beneficiary: 'نودسيك كلينك — مبيعات المتجر',
+    beneficiary: 'متجر نوديسك — مبيعات المتجر',
   },
   {
     id: 'onecash',
     shortName: 'محفظة ون كاش',
     fullName: 'محفظة ون كاش — ONE Cash',
     accountNumber: '772070207',
-    beneficiary: 'نودسيك كلينك — مبيعات المتجر',
+    beneficiary: 'متجر نوديسك — مبيعات المتجر',
   },
   {
     id: 'floosak',
     shortName: 'محفظة فلوسك',
     fullName: 'محفظة فلوسك — Floosak',
     accountNumber: '772070207',
-    beneficiary: 'نودسيك كلينك — مبيعات المتجر',
+    beneficiary: 'متجر نوديسك — مبيعات المتجر',
   },
 ];
 
+const WALLET_LOGO_MAP: Record<WalletId, string> = {
+  kuraimi: '/assets/wallets/kuraimi.jpg',
+  jawali: '/assets/wallets/jawali.jpg',
+  jeeb: '/assets/wallets/jeeb.jpg',
+  onecash: '/assets/wallets/onecash.jpg',
+  floosak: '/assets/wallets/flousak.jpg',
+};
+
 export function WalletEmblem({ id, className = 'h-10 w-10' }: { id: WalletId; className?: string }) {
-  switch (id) {
-    case 'kuraimi':
-      return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#F5F3FF" stroke="#DDD6FE" strokeWidth="1.5" />
-          <circle cx="24" cy="24" r="14" fill="none" stroke="#6D28D9" strokeWidth="2.5" strokeDasharray="4 3" />
-          <circle cx="24" cy="24" r="8" fill="none" stroke="#7C3AED" strokeWidth="2" />
-          <circle cx="24" cy="24" r="3" fill="#6D28D9" />
-        </svg>
-      );
-    case 'jawali':
-      return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="1.5" />
-          <circle cx="20" cy="20" r="8" fill="#F59E0B" />
-          <circle cx="30" cy="17" r="3" fill="#1E3A8A" />
-          <text
-            x="24"
-            y="34"
-            textAnchor="middle"
-            fill="#1E3A8A"
-            fontSize="9"
-            fontWeight="800"
-            fontFamily="Tajawal, sans-serif"
-          >
-            جوالي
-          </text>
-        </svg>
-      );
-    case 'jeeb':
-      return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1.5" />
-          <rect x="11" y="13" width="26" height="22" rx="11" fill="#DC2626" />
-          <path
-            d="M27 18v7a4 4 0 0 1-8 0v-1h4v1a1 1 0 0 0 2 0v-7h2z"
-            fill="#FFFFFF"
-          />
-          <circle cx="29" cy="18" r="1.8" fill="#FFFFFF" />
-        </svg>
-      );
-    case 'onecash':
-      return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#FFF7ED" stroke="#FED7AA" strokeWidth="1.5" />
-          <rect x="12" y="12" width="24" height="24" rx="6" fill="#EA580C" />
-          <text
-            x="24"
-            y="24"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="8.5"
-            fontWeight="800"
-            fontFamily="Tajawal, sans-serif"
-          >
-            ون
-          </text>
-          <text
-            x="24"
-            y="33"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="7.5"
-            fontWeight="700"
-            fontFamily="Tajawal, sans-serif"
-          >
-            كاش
-          </text>
-        </svg>
-      );
-    case 'floosak':
-      return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#E0F2FE" stroke="#BAE6FD" strokeWidth="1.5" />
-          <circle cx="24" cy="24" r="16" fill="#0284C7" />
-          <text
-            x="24"
-            y="26"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="8"
-            fontWeight="800"
-            fontFamily="Tajawal, sans-serif"
-          >
-            فلوسك
-          </text>
-          <text
-            x="24"
-            y="33"
-            textAnchor="middle"
-            fill="#BAE6FD"
-            fontSize="5.5"
-            fontWeight="700"
-          >
-            FLOOSAK
-          </text>
-        </svg>
-      );
-  }
+  const logoSrc = WALLET_LOGO_MAP[id];
+  return (
+    <span className={`inline-flex items-center justify-center rounded-full bg-white p-0.5 shadow-sm border border-slate-200 overflow-hidden shrink-0 ${className}`}>
+      <img
+        src={logoSrc}
+        alt={id}
+        className="w-full h-full object-cover rounded-full"
+      />
+    </span>
+  );
 }
 
 interface EWalletPaymentPanelProps {
@@ -250,7 +169,7 @@ export function EWalletPaymentPanel({
   };
 
   const whatsappMessage = encodeURIComponent(
-    `مرحباً نودسيك كلينك،\nأرغب بتأكيد تحويل طلب عبر ${selectedWallet.shortName} (${selectedWallet.accountNumber}).\nاسم المحول: ${senderName.trim() || 'غير محدد'}\nرقم العملية: ${transferRef.trim() || 'مرفق في الإشعار'}\nإجمالي الفاتورة: ${formatPrice(totalYer, currency)}`
+    `مرحباً متجر نوديسك،\nأرغب بتأكيد تحويل طلب عبر ${selectedWallet.shortName} (${selectedWallet.accountNumber}).\nاسم المحول: ${senderName.trim() || 'غير محدد'}\nرقم العملية: ${transferRef.trim() || 'مرفق في الإشعار'}\nإجمالي الفاتورة: ${formatPrice(totalYer, currency)}`
   );
   const whatsappUrl = `https://wa.me/967772070207?text=${whatsappMessage}`;
 

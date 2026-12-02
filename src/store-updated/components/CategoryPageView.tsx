@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Filter, X } from 'lucide-react';
 import {
   CATEGORIES,
@@ -250,7 +250,7 @@ export function CategoryPageView({
               <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <p className="text-xs font-bold text-[#ACEC98]">
-                    نودسيك كلينك · عروض موسمية معتمدة
+                    متجر نوديسك · عروض موسمية معتمدة
                   </p>
                   <h1 className="mt-1.5 text-2xl sm:text-3xl font-extrabold leading-tight [text-wrap:balance]">
                     العروض الخاصة والتخفيضات الدوائية والتجميلية
@@ -488,7 +488,7 @@ export function CategoryPageView({
               لا توجد منتجات مطابقة في هذا القسم حالياً
             </h2>
             <p className="mt-1.5 text-sm text-[#667085]">
-              جرب مسح الفلاتر أو استعراض جميع منتجات نودسيك كلينك.
+              جرب مسح الفلاتر أو استعراض جميع منتجات متجر نوديسك.
             </p>
             <button
               type="button"

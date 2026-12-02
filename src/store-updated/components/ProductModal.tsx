@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -147,7 +147,7 @@ export function ProductDetailPageView({
     if (!reviewerComment.trim()) return;
     const entry: ProductReview = {
       id: `rev-${Date.now()}`,
-      author: reviewerName.trim() || 'عميل نودسيك كلينك',
+      author: reviewerName.trim() || 'عميل متجر نوديسك',
       rating: reviewerRating,
       comment: reviewerComment.trim(),
       date: new Date().toISOString().slice(0, 10),
@@ -264,13 +264,13 @@ export function ProductDetailPageView({
                       <div className="flex items-center gap-2">
                         <img
                           src="/assets/aistudio/file_00000000635c8211a409b399c126ff23_392bc3ef.png"
-                          alt="شعار نودسيك كلينك"
+                          alt="شعار متجر نوديسك"
                           referrerPolicy="no-referrer"
                           className="h-8 w-8 rounded-lg object-contain"
                         />
                         <div>
                           <p className="text-xs font-extrabold text-[#292933]">
-                            نودسيك كلينك · {product.brand}
+                            متجر نوديسك · {product.brand}
                           </p>
                           <p className="text-[11px] text-[#667085]">
                             {product.categoryLabel}

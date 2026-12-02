@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Search,
   ShoppingCart,
@@ -107,16 +107,16 @@ export function Navbar({
             >
               <img
                 src="/assets/aistudio/file_00000000635c8211a409b399c126ff23_392bc3ef.png"
-                alt="شعار نودسيك كلينك"
+                alt="شعار متجر نوديسك"
                 referrerPolicy="no-referrer"
                 className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-xl object-contain"
               />
               <div className="leading-tight">
                 <span className="block text-base sm:text-lg font-extrabold tracking-tight text-[#292933]">
-                  نودسيك كلينك
+                  متجر نوديسك
                 </span>
                 <span className="block text-[10px] font-extrabold tracking-wider text-[#6CBE45]">
-                  NODSEC CLINIC
+                  NODISC STORE
                 </span>
               </div>
             </button>
@@ -136,7 +136,7 @@ export function Navbar({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="انا اتسوق لأجل..."
-                aria-label="ابحث في نودسيك كلينك"
+                aria-label="ابحث في متجر نوديسك"
                 className="h-full flex-1 bg-transparent px-4 text-sm font-medium text-[#292933] placeholder:text-[#98A2B3] focus:outline-none"
               />
               <button
@@ -160,6 +160,15 @@ export function Navbar({
 
           {/* Left Controls (matching screenshot's exact icons & green circular badges) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Back to Clinic Button */}
+            <a
+              href="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#006464]/30 bg-[#006464]/10 px-2.5 sm:px-3 text-xs font-extrabold text-[#006464] transition-all hover:bg-[#006464] hover:text-white active:scale-95"
+              title="العودة للعيادة"
+            >
+              <span>العودة للعيادة</span>
+            </a>
+
             {/* Mobile search toggle */}
             <button
               type="button"

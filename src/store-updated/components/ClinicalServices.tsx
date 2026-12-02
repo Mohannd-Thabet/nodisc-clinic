@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+﻿import { useState, type ChangeEvent, type FormEvent } from 'react';
 import {
   FileUp,
   Stethoscope,
@@ -469,7 +469,7 @@ export function ConsultationPageView({
             </div>
             <div>
               <h2 className="text-lg font-extrabold text-[#292933]">
-                تحدث مع صيدلي نودسيك كلينك المختص
+                تحدث مع صيدلي متجر نوديسك المختص
               </h2>
               <p className="text-xs text-[#667085]">
                 اختر مجال الاستشارة واكتب تفاصيل حالتك أو الأدوية التي تستخدمها حالياً

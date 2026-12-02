@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   X,
   ChevronDown,
@@ -90,7 +90,7 @@ export function CategoriesSidebar({
             </span>
             <div>
               <span className="block text-sm font-bold">
-                {customer.loggedIn ? customer.name : 'مرحباً بك في نودسيك كلينك'}
+                {customer.loggedIn ? customer.name : 'مرحباً بك في متجر نوديسك'}
               </span>
               <span className="block text-xs text-[#ACEC98]">
                 {customer.loggedIn ? 'عرض الحساب والطلبات' : 'تسجيل الدخول / حسابي'}

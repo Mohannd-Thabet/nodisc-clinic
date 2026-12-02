@@ -720,7 +720,7 @@ export default function App() {
             {!heroImgFailed ? (
               <img
                 src="/store-assets/images/aura_hero_pharmacy_cut_1795999388670.jpg"
-                alt="أخصائي نودسيك كلينك يحمل طلبات الرعاية الصحية"
+                alt="أخصائي متجر نوديسك يحمل طلبات الرعاية الصحية"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
                 className="aura-hero-img-anim h-full w-full object-cover object-top"
@@ -757,7 +757,7 @@ export default function App() {
           <div className="relative z-10 w-full py-12 lg:max-w-[58%] lg:py-16">
             <h1 className="aura-text-anim text-[26px] font-black leading-[1.45] text-[#1F242D] sm:text-4xl">
               <span className="block">
-                نودسيك كلينك للأدوية والمستلزمات الطبية ومستحضرات التجميل
+                متجر نوديسك للأدوية والمستلزمات الطبية ومستحضرات التجميل
               </span>
               <span
                 key={currentHeroPhrase.label}
@@ -768,7 +768,7 @@ export default function App() {
             </h1>
 
             <p className="aura-para-anim mt-6 max-w-xl text-[15px] sm:text-base font-medium leading-[1.85] text-[#475467]">
-              عيش اللحظة معنا عبر متجر نودسيك كلينك. نحن نهتم بك ونوفر لك
+              عيش اللحظة معنا عبر متجر متجر نوديسك. نحن نهتم بك ونوفر لك
               كافة احتياجاتك الصحية واليومية إلكترونياً بتصميم مميز وفريد يحمل
               في داخله الهوية الدوائية الحديثة.
             </p>
@@ -1032,7 +1032,7 @@ export default function App() {
               {!promoImgFailed ? (
                 <img
                   src="/store-assets/images/aura_promo_skincare_banner_1795999388198.jpg"
-                  alt="عروض العناية بالبشرة ومستحضرات التجميل في نودسيك كلينك"
+                  alt="عروض العناية بالبشرة ومستحضرات التجميل في متجر نوديسك"
                   referrerPolicy="no-referrer"
                   onError={() => setPromoImgFailed(true)}
                   className="h-full w-full object-cover"
@@ -1042,7 +1042,7 @@ export default function App() {
               )}
               <div className="absolute inset-0 bg-gradient-to-l from-[#1B1B28]/88 via-[#1B1B28]/48 to-transparent flex flex-col justify-center p-6 sm:p-10 text-white">
                 <span className="text-xs font-extrabold tracking-wide text-[#ACEC98]">
-                  عروض نودسيك كلينك الخاصة
+                  عروض متجر نوديسك الخاصة
                 </span>
                 <h3 className="mt-2 max-w-md text-xl font-black leading-snug sm:text-3xl">
                   خصومات تصل إلى 20% على منتجات العناية بالبشرة والفيتامينات

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { ChevronDown, Info } from 'lucide-react';
 import type { CustomerProfile } from '../data/pharmacyData';
 import { AuraSelect } from './AuraSelect';
@@ -40,16 +40,16 @@ function NodsecLargeLogo() {
       <div className="flex items-center gap-3.5">
         <img
           src="/assets/aistudio/file_00000000635c8211a409b399c126ff23_392bc3ef.png"
-          alt="شعار نودسيك كلينك"
+          alt="شعار متجر نوديسك"
           referrerPolicy="no-referrer"
           className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-contain"
         />
         <div className="text-right leading-none">
           <span className="block text-2xl sm:text-3xl font-black tracking-tight text-[#292933]">
-            نودسيك كلينك
+            متجر نوديسك
           </span>
           <span className="mt-1.5 block text-xs sm:text-sm font-extrabold tracking-[0.2em] text-[#6CBE45]">
-            NODSEC CLINIC
+            NODISC STORE
           </span>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function LoginPageView({
     })();
 
     onLoginSuccess({
-      name: storedName || `عميل نودسيك كلينك (${cleanPhone.slice(-4)})`,
+      name: storedName || `عميل متجر نوديسك (${cleanPhone.slice(-4)})`,
       phone: cleanPhone,
       city: city || 'صنعاء - حدة',
       address: '',
@@ -227,7 +227,7 @@ export function LoginPageView({
                 type="button"
                 onClick={() =>
                   setForgotMessage(
-                    'لإعادة تعيين كلمة المرور، تواصل مع دعم نودسيك كلينك أو أدخل رقم هاتفك لإرسال رمز التحقق.'
+                    'لإعادة تعيين كلمة المرور، تواصل مع دعم متجر نوديسك أو أدخل رقم هاتفك لإرسال رمز التحقق.'
                   )
                 }
                 className="font-medium text-[#667085] underline underline-offset-4 hover:text-[#6CBE45]"
