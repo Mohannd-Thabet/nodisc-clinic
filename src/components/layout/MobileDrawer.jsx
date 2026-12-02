@@ -62,8 +62,10 @@ export default function MobileDrawer({ isOpen, onClose }) {
         {/* Header */}
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-primary-700 p-0.5 shrink-0">
-              <img src="/assets/clinic_logo.png" alt="Logo" className="w-full h-full object-cover rounded-[10px]" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-br from-cyan-400 via-primary-500 to-gold-400 p-[2px] shrink-0">
+              <div className="w-full h-full bg-white rounded-[10px] p-0.5 flex items-center justify-center overflow-hidden">
+                <img src="/assets/clinic_logo.png" alt="Logo" className="w-full h-full object-contain" />
+              </div>
             </div>
             <div>
               <span className="font-bold text-slate-900 dark:text-white text-sm block">

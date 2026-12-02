@@ -99,18 +99,20 @@ export default function Header({ onToggleMobileDrawer }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <Link to="/" className="flex items-center gap-3 group focus:outline-none">
-          <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-primary-700 to-secondary-500 p-0.5 shadow-md shadow-primary-900/10 group-hover:scale-105 transition-transform duration-300 shrink-0">
-            <img 
-              src="/assets/clinic_logo.png" 
-              alt="Logo" 
-              className="w-full h-full object-cover rounded-[14px]"
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.nextSibling.style.display = 'flex';
-              }}
-            />
-            <div className="hidden w-full h-full bg-primary-800 text-white items-center justify-center font-bold text-xl rounded-[14px]">
-              {isAr ? 'ن' : 'N'}
+          <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-400 via-primary-500 to-gold-400 p-[2px] shadow-md shadow-primary-900/10 group-hover:scale-105 transition-transform duration-300 shrink-0">
+            <div className="w-full h-full bg-white rounded-[14px] p-1 flex items-center justify-center overflow-hidden">
+              <img 
+                src="/assets/clinic_logo.png" 
+                alt="Logo" 
+                className="w-full h-full object-contain"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
+              <div className="hidden w-full h-full bg-primary-800 text-white items-center justify-center font-bold text-xl rounded-[10px]">
+                {isAr ? 'ن' : 'N'}
+              </div>
             </div>
           </div>
           <div className="min-w-0">
