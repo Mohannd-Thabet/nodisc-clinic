@@ -362,7 +362,7 @@ export default function NodiscPainRehabPage() {
               <span>المركز التخصصي الرائد لعلاج الألم والتأهيل الحركي المتقدم</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-normal leading-snug text-white">
               مركز <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary-400 to-cyan-300">نوديسك (NODISC)</span> لعلاج الألم والتأهيل
             </h1>
 

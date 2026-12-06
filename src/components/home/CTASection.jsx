@@ -27,7 +27,7 @@ export default function CTASection() {
               <span>{isAr ? 'لا تؤجل صحتك وعافيتك' : "Don't Delay Your Health"}</span>
             </span>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black leading-relaxed sm:leading-snug tracking-normal">
               {isAr
                 ? 'هل تعاني من آلام الظهر، الرقبة، أو تشخيص عصبي مقلق؟'
                 : 'Suffering from Back Pain, Neck Pain, or a Worrying Neurological Diagnosis?'}

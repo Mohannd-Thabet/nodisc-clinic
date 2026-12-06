@@ -1,25 +1,36 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { useTheme } from '../../context/ThemeContext';
-import { 
-  Bot, 
-  X, 
-  Send, 
-  Sparkles, 
-  MessageSquare, 
-  Calendar, 
-  MapPin, 
-  Clock, 
-  HelpCircle, 
+import {
+  Bot,
+  X,
+  Send,
+  Sparkles,
   AlertTriangle,
   ArrowRight,
   ExternalLink
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { doctorInfo } from '../../data/doctorInfo';
+import { departmentsData } from '../../data/departmentsData';
+import { servicesData } from '../../data/servicesData';
+import { campaignsData } from '../../data/campaignsData';
+import { libraryData } from '../../data/libraryData';
+
+// Normalize Arabic characters for reliable keyword matching
+function normalizeArabic(text) {
+  return (text || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '') // remove tashkeel
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[؟?!.,،؛:]/g, ' ')
+    .trim();
+}
 
 export default function SmartAssistant() {
   const { t, lang, isRtl } = useLanguage();
-  const { isDark } = useTheme();
+  const isAr = lang === 'ar';
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
@@ -44,80 +55,180 @@ export default function SmartAssistant() {
     }
   }, [messages, isOpen]);
 
-  // Knowledge base for answers
+  // Comprehensive Site Knowledge Base
   const generateReply = (query) => {
-    const q = query.toLowerCase();
+    const q = normalizeArabic(query);
 
-    if (q.includes('دوام') || q.includes('ساعات') || q.includes('وقت') || q.includes('hours') || q.includes('time')) {
-      return {
-        text: lang === 'ar'
-          ? "أوقات الدوام الرسمية في عيادة د. محمد الجرباني (مركز ابن سيناء بصنعاء):\n\n• الفترة الصباحية: 9:00 صباحاً – 2:00 ظهراً\n• الفترة المسائية: 4:00 عصراً – 9:00 مساءً\n\n⚠️ يرجى التأكيد المسبق للزيارة هاتفياً عبر الرقم 784545908."
-          : "Official working hours at Dr. Al-Jarbani Clinic (Ibn Sina Center, Sana'a):\n\n• Morning Shift: 9:00 AM – 2:00 PM\n• Evening Shift: 4:00 PM – 9:00 PM\n\n⚠️ Please confirm your visit by phone in advance via 784545908.",
-        actions: [{ label: t('nav.booking'), link: '/booking' }]
-      };
-    }
+    const hasAny = (keywords) => keywords.some((kw) => q.includes(normalizeArabic(kw)));
 
-    if (q.includes('مكان') || q.includes('عنوان') || q.includes('موقع') || q.includes('وين') || q.includes('اين') || q.includes('location') || q.includes('address') || q.includes('where')) {
+    // 1. Working hours
+    if (hasAny(['دوام', 'ساعات', 'وقت', 'متى', 'يفتح', 'يسكر', 'مواعيد العمل', 'hours', 'time', 'open', 'schedule'])) {
       return {
-        text: lang === 'ar'
-          ? "موقع العيادة الرئيسي:\n📍 صنعاء – شارع تعز – جولة 45 – فوق صيدلية الفيصل (مركز ابن سيناء الطبي التشخيصي).\n\nكما تتوفر خدمات التأهيل الحركي بمركز (نوديسك) والعيادات الاستشارية الأخرى."
-          : "Clinic Main Location:\n📍 Sana'a – Taiz St. – 45 Roundabout – Above Al-Faisal Pharmacy (Ibn Sina Medical Diagnostic Center).\n\nPhysical therapy & motor rehabilitation are available at NODISC center.",
+        text: isAr
+          ? 'أوقات الدوام الرسمية في عيادة د. محمد الجرباني (مركز ابن سيناء بصنعاء):\n\n• من السبت إلى الخميس\n• الفترة الصباحية: 9:00 صباحاً – 2:00 ظهراً\n• الفترة المسائية: 4:00 عصراً – 9:00 مساءً\n\n⚠️ يرجى التأكيد المسبق للزيارة هاتفياً عبر الرقم 784545908.'
+          : 'Official working hours at Dr. Al-Jarbani Clinic (Ibn Sina Center, Sana\'a):\n\n• Saturday – Thursday\n• Morning Shift: 9:00 AM – 2:00 PM\n• Evening Shift: 4:00 PM – 9:00 PM\n\n⚠️ Please confirm your visit by phone via 784545908.',
         actions: [
-          { label: "Google Maps", external: "https://maps.app.goo.gl/hSCBc8ByMq4txKhR9" },
-          { label: t('nav.contact'), link: '/contact' }
-        ]
+          { label: isAr ? 'حجز موعد الآن' : 'Book Appointment', link: '/booking' },
+          { label: isAr ? 'مواقع العيادة' : 'Clinic Locations', link: '/contact' },
+        ],
       };
     }
 
-    if (q.includes('حجز') || q.includes('موعد') || q.includes('رقم') || q.includes('تواصل') || q.includes('واتساب') || q.includes('book') || q.includes('phone') || q.includes('contact') || q.includes('whatsapp')) {
+    // 2. Location / Address / Branches
+    if (hasAny(['مكان', 'عنوان', 'موقع', 'وين', 'اين', 'فين', 'فروع', 'صنعاء', 'الحديده', 'ابن سيناء', 'تعز', 'location', 'address', 'where', 'map', 'branch'])) {
       return {
-        text: lang === 'ar'
-          ? "يمكنك حجز موعد بعدة طرق مباشرة ومريحة:\n\n1. اتصال مباشر بهاتف العيادة: 784545908\n2. رسالة فورية عبر واتساب: 772070207\n3. تعبئة نموذج الحجز الذكي داخل الموقع لتوجيه حجزك تلقائياً."
-          : "You can book an appointment in several easy ways:\n\n1. Call directly: +967 784545908\n2. WhatsApp chat: +967 772070207\n3. Fill out the smart booking form on the site to route your request automatically.",
-        actions: [{ label: t('nav.booking'), link: '/booking' }]
-      };
-    }
-
-    if (q.includes('انزلاق') || q.includes('ديسك') || q.includes('غضروف') || q.includes('عملية') || q.includes('جراحة') || q.includes('disc') || q.includes('surgery') || q.includes('spine')) {
-      return {
-        text: lang === 'ar'
-          ? "يؤكد الدكتور محمد الجرباني أن أكثر من 85% من حالات الانزلاق الغضروفي وآلام العمود الفقري تُعالج بنجاح بالطرق التحفظية والعلاج الطبيعي التخصصي (عبر مركز نوديسك) والأدوية، ولا يُلجأ للتدخل الجراحي إلا عند وجود دواعٍ ملحة كضعف العضلات التدريجي أو عدم الاستجابة للعلاج التحفظي."
-          : "Dr. Mohammed Al-Jarbani emphasizes that over 85% of disc herniations and spinal pain cases are successfully managed through conservative therapies, physical rehabilitation (NODISC), and medical therapy, reserving surgery strictly for specific neurological emergencies or failed conservative lines.",
+        text: isAr
+          ? 'مواقع عيادة د. محمد عبدالله الجرباني:\n\n📍 العيادة الرئيسية بصنعاء:\nشارع تعز – جولة 45 – فوق صيدلية الفيصل (مركز ابن سيناء الطبي التشخيصي).\n\n📍 فرع الحديدة:\nتتوفر الاستشارات الطبية في محافظة الحديدة بالتنسيق المسبق عبر الهاتف 784545908.\n\n📍 مركز نوديسك للتأهيل وعلاج الألم:\nصنعاء — مركز ابن سيناء الطبي.'
+          : 'Dr. Mohammed Al-Jarbani Clinic Locations:\n\n📍 Main Clinic (Sana\'a):\nTaiz St. – 45 Roundabout – Above Al-Faisal Pharmacy (Ibn Sina Medical Diagnostic Center).\n\n📍 Hodeidah Branch:\nConsultations available by prior coordination via 784545908.',
         actions: [
-          { label: t('nav.spine'), link: '/spine-care' },
-          { label: t('nav.nodisc'), link: '/physiotherapy' }
-        ]
+          { label: 'Google Maps', external: 'https://maps.app.goo.gl/hSCBc8ByMq4txKhR9' },
+          { label: isAr ? 'تفاصيل المواقع والتواصل' : 'Locations & Contact', link: '/contact' },
+        ],
       };
     }
 
-    if (q.includes('نوديسك') || q.includes('طبيعي') || q.includes('تأهيل') || q.includes('nodisc') || q.includes('physio')) {
+    // 3. Booking / Phone / WhatsApp / Fees
+    if (hasAny(['حجز', 'موعد', 'رقم', 'تواصل', 'هاتف', 'جوال', 'اتصال', 'واتساب', 'واتس', 'كشف', 'رسوم', 'سعر الكشف', 'book', 'appointment', 'phone', 'contact', 'whatsapp', 'call'])) {
       return {
-        text: lang === 'ar'
-          ? "مركز (نوديسك للعلاج الطبيعي والتأهيل - NODISC) هو المركز المتخصص التابع لبرامج الدكتور لإعادة التأهيل الحركي، وتخفيف الضغط الغضروفي، وتأهيل ما بعد جراحات الدماغ والعمود الفقري والإصابات الرياضية دون تدخل جراحي."
-          : "NODISC Physiotherapy & Rehabilitation Center is the specialized facility affiliated with Dr. Al-Jarbani's protocol for motor rehabilitation, non-surgical decompression, and post-operative cranial and spinal recovery.",
-        actions: [{ label: t('nav.nodisc'), link: '/physiotherapy' }]
-      };
-    }
-
-    if (q.includes('دكتور') || q.includes('طبيب') || q.includes('من هو') || q.includes('شهادات') || q.includes('خبرة') || q.includes('doctor') || q.includes('about') || q.includes('who')) {
-      return {
-        text: lang === 'ar'
-          ? "الدكتور محمد عبدالله الجرباني هو استشاري جراحة المخ والأعصاب والعمود الفقري في اليمن، يمتلك خبرة جراحية واسعة في عمليات قاع الجمجمة واستئصال الأورام، جراحات الانزلاقات الغضروفية الدقيقة، وتصحيح تشوهات العمود الفقري."
-          : "Dr. Mohammed Abdullah Al-Jarbani is a senior Consultant in Neurosurgery and Spine Surgery in Yemen, with extensive surgical experience in skull base surgery, tumor resections, microdiscectomies, and spinal deformity corrections.",
+        text: isAr
+          ? `يمكنك حجز موعد بسهولة عبر:\n\n1. الاتصال المباشر بهاتف العيادة: ${doctorInfo.bookingPhone}\n2. مراسلتنا عبر واتساب: 772070207\n3. تعبئة نموذج الحجز الإلكتروني الذكي في الموقع لتأكيد الموعد فوراً.`
+          : `You can easily book an appointment via:\n\n1. Direct Call: +967 ${doctorInfo.bookingPhone}\n2. WhatsApp: +967 772070207\n3. Online Smart Booking Form on our website.`,
         actions: [
-          { label: t('nav.about'), link: '/about' }
-        ]
+          { label: isAr ? 'نموذج الحجز الإلكتروني' : 'Online Booking Form', link: '/booking' },
+          { label: isAr ? 'واتساب العيادة' : 'WhatsApp Clinic', external: 'https://wa.me/967772070207' },
+        ],
       };
     }
 
+    // 4. Doctor / Bio / Qualifications
+    if (hasAny(['دكتور', 'طبيب', 'الجرباني', 'محمد', 'من هو', 'شهادات', 'خبره', 'مؤهلات', 'سيره', 'استشاري', 'doctor', 'aljarbani', 'about', 'who', 'bio', 'cv'])) {
+      return {
+        text: isAr
+          ? `${doctorInfo.aboutDoctor.intro}\n\n• التخصص: ${doctorInfo.title}\n• الخبرة: جراحات المخ وقاع الجمجمة، استئصال الأورام، والجراحات الميكروسكوبية الدقيقة للعمود الفقري.`
+          : 'Dr. Mohammed Abdullah Al-Jarbani is a Senior Consultant in Neurosurgery & Spine Surgery in Yemen, specializing in microscopic spine surgery, skull base tumors, and non-surgical pain rehabilitation.',
+        actions: [
+          { label: isAr ? 'السيرة الذاتية للطبيب' : 'Doctor Biography', link: '/about' },
+          { label: isAr ? 'حجز استشارة' : 'Book Consultation', link: '/booking' },
+        ],
+      };
+    }
+
+    // 5. Store / Pharmacy / Braces / Products / Prescription
+    if (hasAny(['متجر', 'صيدليه', 'دواء', 'ادويه', 'مشد', 'حزام', 'رقبيه', 'وساده', 'وصفه', 'روشته', 'فيتامين', 'توصيل', 'دفع', 'سله', 'store', 'shop', 'pharmacy', 'product', 'brace', 'prescription'])) {
+      return {
+        text: isAr
+          ? 'يوفر متجر نوديسك الصيدلاني:\n• مشدات ودعامات العمود الفقري والرقبة الطبية\n• أجهزة التحفيز الكهربائي TENS والتأهيل المنزلي\n• المكملات العصبية ومنتجات التجميل والأم والطفل\n• خدمة رفع صورة الوصفة الطبية للتجهيز الفوري والتوصيل.'
+          : 'NODISC Pharmacy Store offers:\n• Orthopedic lumbar & cervical braces\n• Home TENS/EMS pain-relief devices\n• Nerve supplements, skincare & mother-baby care\n• Direct prescription image upload & delivery.',
+        actions: [
+          { label: isAr ? 'دخول متجر نوديسك' : 'Open NODISC Store', link: '/store' },
+        ],
+      };
+    }
+
+    // 6. Free Campaigns
+    if (hasAny(['حمله', 'حملات', 'مجاني', 'مجانيه', 'مبادره', 'كشف مجاني', 'campaign', 'free'])) {
+      const openCamp = campaignsData.find((c) => c.status === 'open') || campaignsData[0];
+      const seatsLeft = openCamp ? Math.max(0, openCamp.totalCapacity - openCamp.bookedCount) : 0;
+      return {
+        text: isAr
+          ? `نقيم حملات طبية مجانية دورية لخدمة المرضى.\n\nالحملة النشطة حالياً:\n• ${openCamp.title}\n• الموعد: ${openCamp.dayLabel}\n• المقاعد المتبقية: ${seatsLeft} مقعد.`
+          : `We organize periodic free medical campaigns.\n\nCurrently active:\n• ${openCamp.title}\n• Remaining seats: ${seatsLeft}.`,
+        actions: [
+          { label: isAr ? 'عرض الحملات والتسجيل' : 'View Campaigns', link: '/campaigns' },
+        ],
+      };
+    }
+
+    // 7. Departments
+    if (hasAny(['اقسام', 'قسم', 'عيادات', 'تخصصات', 'مخ', 'اعصاب', 'عمود فقري', 'جمجمه', 'ورم', 'department', 'specialty', 'brain', 'neuro'])) {
+      const deptNames = departmentsData.map((d) => `• ${isAr ? d.nameAr : d.nameEn}`).join('\n');
+      return {
+        text: isAr
+          ? `تضم منظومة نوديسك الأقسام التخصصية التالية:\n${deptNames}`
+          : `NODISC Medical System includes:\n${deptNames}`,
+        actions: [
+          { label: isAr ? 'استعراض الأقسام الطبية' : 'Explore Departments', link: '/departments' },
+          { label: isAr ? 'التخصصات الـ 13' : 'All 13 Specialties', link: '/specializations' },
+        ],
+      };
+    }
+
+    // 8. Disc / Spine / Pain / NODISC Rehab / Physiotherapy / Sciatica
+    if (hasAny(['انزلاق', 'ديسك', 'غضروف', 'عرق النسا', 'ظهر', 'رقبه', 'عمليه', 'جراحه', 'ميكروسكوب', 'تثبيت', 'نوديسك', 'طبيعي', 'تاهيل', 'الم', 'تنميل', 'شد', 'disc', 'surgery', 'spine', 'nodisc', 'physio', 'pain', 'sciatica'])) {
+      return {
+        text: isAr
+          ? 'يؤكد د. محمد الجرباني أن أكثر من 85% من حالات الانزلاق الغضروفي وعرق النسا وآلام الظهر والرقبة تُعالج بنجاح بدون جراحة عبر مركز نوديسك للتأهيل وعلاج الألم (الشد الرقمي للفقرات والعلاج الطبيعي).\n\nويُلجأ للجراحة الميكروسكوبية الدقيقة فقط عند وجود ضعف عصبي أو علامات تستدعي تحرير العصب.'
+          : 'Dr. Al-Jarbani confirms over 85% of disc herniation and sciatica cases recover without surgery via NODISC Pain & Rehab Center (computerized decompression & physical therapy), reserving microscopic surgery strictly for nerve compression emergencies.',
+        actions: [
+          { label: isAr ? 'مركز نوديسك لعلاج الألم' : 'NODISC Pain & Rehab', link: '/departments/pain' },
+          { label: isAr ? 'الخدمات والإجراءات' : 'Services & Procedures', link: '/services-list' },
+        ],
+      };
+    }
+
+    // 9. Services
+    if (hasAny(['خدمه', 'خدمات', 'اجراء', 'اجراءات', 'عمليات', 'فحص', 'رنين', 'service', 'procedure'])) {
+      const srvList = servicesData.slice(0, 4).map((s) => `• ${s.title}`).join('\n');
+      return {
+        text: isAr
+          ? `أبرز الخدمات الطبية والجراحية في العيادة:\n${srvList}\n\nوغيرها من خدمات التأهيل وعلاج الألم.`
+          : `Key clinic medical & surgical services:\n${srvList}`,
+        actions: [
+          { label: isAr ? 'كافة الخدمات الطبية' : 'All Medical Services', link: '/services-list' },
+          { label: isAr ? 'حجز خدمة' : 'Book a Service', link: '/booking' },
+        ],
+      };
+    }
+
+    // 10. Library / Articles / Videos / Stories / News
+    if (hasAny(['مكتبه', 'مقال', 'مقالات', 'فيديو', 'توعيه', 'قصص', 'نجاح', 'اخبار', 'اعلام', 'library', 'article', 'video', 'news', 'story', 'stories'])) {
+      return {
+        text: isAr
+          ? `تحتوي المكتبة الطبية على ${libraryData.length} مادة تثقيفية من مقالات وحالات مرضية وفيديوهات توعوية بإشراف د. محمد الجرباني، كما يمكنك الاطلاع على قصص التعافي وأخبار المركز.`
+          : `Our Medical Library features ${libraryData.length} educational articles, conditions, and videos reviewed by Dr. Al-Jarbani, alongside recovery stories and news.`,
+        actions: [
+          { label: isAr ? 'المكتبة الطبية' : 'Medical Library', link: '/library' },
+          { label: isAr ? 'المركز الإعلامي وقصص النجاح' : 'Media & Stories', link: '/media-center' },
+        ],
+      };
+    }
+
+    // 11. Complaints / Feedback / Survey
+    if (hasAny(['شكوى', 'شكاوي', 'مقترح', 'اقتراح', 'استبيان', 'تقييم', 'feedback', 'complaint', 'survey'])) {
+      return {
+        text: isAr
+          ? 'نسعد دائماً بملاحظاتكم واقتراحاتكم لتطوير جودة الرعاية في المركز. يمكنك إرسال رسالتك عبر صندوق الشكاوى والمقترحات أو تعبئة استبيان تقييم الخدمة.'
+          : 'We welcome your feedback and suggestions to continuously improve our care.',
+        actions: [
+          { label: isAr ? 'صندوق الشكاوى والمقترحات' : 'Feedback Box', link: '/feedback' },
+          { label: isAr ? 'استبيان تقييم الخدمة' : 'Service Survey', link: '/survey' },
+        ],
+      };
+    }
+
+    // 12. Greetings
+    if (hasAny(['سلام', 'مرحبا', 'اهلا', 'هلا', 'صباح', 'مساء', 'hello', 'hi', 'hey'])) {
+      return {
+        text: isAr
+          ? 'أهلاً وسهلاً بك في المساعد الطبي الذكي لعيادة د. محمد الجرباني ومركز نوديسك! كيف يمكنني مساعدتك اليوم؟ يمكنك سؤالي عن موقع العيادة، الدوام، الحجز، الأقسام الطبية، الحملات المجانية، أو متجر نوديسك.'
+          : 'Welcome to Dr. Al-Jarbani Clinic & NODISC Smart Assistant! How can I help you today? Ask me about clinic locations, working hours, booking, departments, campaigns, or NODISC Store.',
+        actions: [
+          { label: isAr ? 'حجز موعد' : 'Book Appointment', link: '/booking' },
+          { label: isAr ? 'متجر نوديسك' : 'NODISC Store', link: '/store' },
+        ],
+      };
+    }
+
+    // Default helpful fallback
     return {
-      text: lang === 'ar'
-        ? "شكراً لتواصلك! أستطيع إرشادك في أي وقت حول:\n• تخصصات المخ والأعصاب وجراحات العمود الفقري\n• خدمات مركز نوديسك للعلاج الطبيعي\n• أوقات الدوام وعناوين العيادة بصنعاء\n• حجز موعد استشاري أو التواصل مع فريق الطبيب."
-        : "Thank you for reaching out! I can assist you with:\n• Brain, neurosurgery & spine specialties\n• NODISC Physical Therapy services\n• Clinic working hours and Sana'a address\n• Booking an appointment or speaking with the medical staff.",
+      text: isAr
+        ? 'أستطيع إجابتك فوراً عن أي استفسار يخص الموقع والعيادة، مثل:\n• أين تقع العيادة وأوقات الدوام\n• السيرة الذاتية للدكتور محمد الجرباني\n• الأقسام الطبية وعلاج الديسك بدون جراحة\n• الحملات المجانية ومتجر نوديسك\n• حجز موعد أو التواصل عبر الواتساب'
+        : 'I can help you with anything on our website:\n• Clinic locations & working hours\n• Dr. Al-Jarbani bio & qualifications\n• Medical departments & non-surgical spine care\n• Free campaigns & NODISC Store\n• Booking an appointment.',
       actions: [
-        { label: t('nav.booking'), link: '/booking' },
-        { label: t('nav.contact'), link: '/contact' }
-      ]
+        { label: isAr ? 'حجز موعد' : 'Book Appointment', link: '/booking' },
+        { label: isAr ? 'الأقسام الطبية' : 'Departments', link: '/departments' },
+        { label: isAr ? 'مواقع التواصل' : 'Contact Us', link: '/contact' },
+      ],
     };
   };
 
@@ -147,7 +258,7 @@ export default function SmartAssistant() {
       };
       setMessages(prev => [...prev, aiMsg]);
       setIsTyping(false);
-    }, 600);
+    }, 450);
   };
 
   return (
@@ -185,7 +296,7 @@ export default function SmartAssistant() {
                 </h3>
                 <p className="text-[11px] text-primary-100 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {lang === 'ar' ? 'متصل للإرشاد الطبي للعيادة' : 'Online Clinic Guidance'}
+                  {isAr ? 'متصل للإرشاد الطبي للعيادة' : 'Online Clinic Guidance'}
                 </p>
               </div>
             </div>
@@ -219,9 +330,9 @@ export default function SmartAssistant() {
                 >
                   {msg.text}
 
-                  {/* Actions / Links */}
+                  {/* High-Contrast Action Buttons */}
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex flex-wrap gap-2">
+                    <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-2">
                       {msg.actions.map((act, idx) => (
                         act.external ? (
                           <a
@@ -229,9 +340,9 @@ export default function SmartAssistant() {
                             href={act.external}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 text-[11px] font-bold hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition-colors"
                           >
-                            {act.label}
+                            <span>{act.label}</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         ) : (
@@ -239,9 +350,9 @@ export default function SmartAssistant() {
                             key={idx}
                             to={act.link}
                             onClick={() => setIsOpen(false)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-secondary-50 dark:bg-secondary-950 text-secondary-700 dark:text-secondary-300 text-[11px] font-bold hover:bg-secondary-100 dark:hover:bg-secondary-900 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-[11px] font-bold shadow-sm transition-colors"
                           >
-                            {act.label}
+                            <span>{act.label}</span>
                             <ArrowRight className="w-3 h-3" />
                           </Link>
                         )
@@ -257,7 +368,7 @@ export default function SmartAssistant() {
                       <button
                         key={i}
                         onClick={() => handleSend(sug)}
-                        className="text-[11px] bg-white dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full font-medium transition-colors text-start"
+                        className="text-[11px] bg-white dark:bg-slate-800 hover:bg-primary-700 hover:text-white text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 px-3 py-1.5 rounded-full font-bold transition-colors text-start shadow-xs"
                       >
                         {sug}
                       </button>

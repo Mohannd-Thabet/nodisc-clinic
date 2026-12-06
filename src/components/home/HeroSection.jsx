@@ -68,7 +68,7 @@ export default function HeroSection() {
             {/* Clinic Name and Exact Title */}
             <div>
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-normal leading-snug">
                   {lang === 'ar' ? 'نوديسك كلينك' : 'NODISC Clinic'}
                 </h1>
                 <span className="text-sm sm:text-base font-extrabold font-mono px-3 py-1 rounded-xl bg-white/15 text-gold-300 border border-white/20 backdrop-blur-md" dir="ltr">

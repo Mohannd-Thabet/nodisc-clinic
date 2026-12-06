@@ -23,7 +23,7 @@ export default function SectionTitle({
         </div>
       )}
       
-      <h2 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight tracking-tight ${
+      <h2 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold leading-snug tracking-normal ${
         light ? 'text-white' : 'text-slate-900 dark:text-white'
       }`}>
         {title}

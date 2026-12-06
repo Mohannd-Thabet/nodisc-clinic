@@ -27,25 +27,36 @@ export default function Header({ onToggleMobileDrawer }) {
 
   const mainLinks = [
     { to: '/', label: isAr ? 'الرئيسية' : 'Home' },
-    { 
-      label: isAr ? 'الأقسام الطبية' : 'Departments', 
-      dropdown: [
-        { to: '/departments', label: isAr ? 'استعراض الأقسام الطبية التخصصية' : 'Explore All Departments' },
-        { to: '/departments/neurosurgery', label: isAr ? 'جراحة المخ والأعصاب والعمود الفقري' : 'Neurosurgery & Spine Suite' },
-        { to: '/departments/pain', label: isAr ? 'مركز نوديسك لعلاج الألم والتأهيل' : 'NODISC Pain Rehabilitation' },
-        { to: '/departments/rehabilitation', label: isAr ? 'نوديسك للتأهيل والعلاج الطبيعي' : 'Physical Therapy & Rehab' },
-        { to: '/departments/pharmacy', label: isAr ? 'صيدلية ومتجر نوديسك الطبي' : 'Medical Pharmacy & Store' },
-      ]
+    {
+      label: isAr ? 'الأقسام والخدمات' : 'Departments & Services',
+      megaGroups: [
+        {
+          title: isAr ? 'الأقسام الطبية والتخصصية' : 'Medical Departments',
+          items: [
+            { to: '/departments', label: isAr ? 'استعراض جميع الأقسام الطبية' : 'Explore All Departments' },
+            { to: '/departments/neurosurgery', label: isAr ? 'جراحة المخ والأعصاب والعمود الفقري' : 'Neurosurgery & Spine Suite' },
+            { to: '/departments/pain', label: isAr ? 'مركز نوديسك لعلاج الألم والتأهيل' : 'NODISC Pain Rehabilitation' },
+            { to: '/departments/rehabilitation', label: isAr ? 'نوديسك للتأهيل والعلاج الطبيعي' : 'Physical Therapy & Rehab' },
+            { to: '/services-list', label: isAr ? 'الخدمات والإجراءات الطبية' : 'Services & Procedures' },
+            { to: '/specializations', label: isAr ? 'التخصصات (13 تخصصاً)' : '13 Medical Specializations' },
+          ],
+        },
+        {
+          title: isAr ? 'المعرفة والمجتمع' : 'Knowledge & Community',
+          items: [
+            { to: '/library', label: isAr ? 'المكتبة الطبية التثقيفية' : 'Medical Library' },
+            { to: '/media-center', label: isAr ? 'المركز الإعلامي وقصص النجاح' : 'Media Center & Stories' },
+            { to: '/campaigns', label: isAr ? 'الحملات الطبية المجانية' : 'Free Medical Campaigns' },
+            { to: '/locations', label: isAr ? 'فروع ومواقع العيادة' : 'Clinic Locations' },
+          ],
+        },
+      ],
     },
-    { to: '/services-list', label: isAr ? 'الخدمات والإجراءات' : 'Services & Procedures' },
     { 
       to: '/store', 
       label: isAr ? 'المتجر' : 'Store', 
       highlightBadge: isAr ? 'جديد' : 'New',
     },
-    { to: '/library', label: isAr ? 'المكتبة الطبية' : 'Medical Library' },
-    { to: '/media-center', label: isAr ? 'المركز الإعلامي وقصص النجاح' : 'Media Center & Stories' },
-    { to: '/campaigns', label: isAr ? 'الحملات المجانية' : 'Free Campaigns', highlightBadge: isAr ? 'مجاني' : 'Free' },
     { to: '/about', label: isAr ? 'عن الطبيب' : 'About Doctor' },
     { 
       label: isAr ? 'تواصل معنا' : 'Contact Us', 
@@ -132,9 +143,52 @@ export default function Header({ onToggleMobileDrawer }) {
           </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-1 2xl:gap-2">
+        {/* Desktop / Laptop Navigation Links (Uncrowded 5-item bar with Mega Menu) */}
+        <nav className="hidden lg:flex items-center gap-1.5 xl:gap-3">
           {mainLinks.map((link, idx) => {
+            if (link.megaGroups) {
+              const isOpen = activeDropdown === idx;
+              return (
+                <div
+                  key={idx}
+                  className="relative"
+                  onMouseEnter={() => setActiveDropdown(idx)}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveDropdown(isOpen ? null : idx)}
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-secondary-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180 text-primary-600' : ''}`} />
+                  </button>
+
+                  {isOpen && (
+                    <div className="absolute top-full right-0 rtl:right-0 ltr:left-0 mt-1 w-[500px] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-4 z-50 grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2">
+                      {link.megaGroups.map((grp, gIdx) => (
+                        <div key={gIdx} className="space-y-1.5">
+                          <div className="px-3 pb-1.5 text-[11px] font-black text-primary-700 dark:text-secondary-400 border-b border-slate-100 dark:border-slate-700">
+                            {grp.title}
+                          </div>
+                          {grp.items.map((sub, sIdx) => (
+                            <Link
+                              key={sIdx}
+                              to={sub.to}
+                              onClick={() => setActiveDropdown(null)}
+                              className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-700 hover:text-primary-700 dark:hover:text-secondary-400 transition-colors"
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             if (link.dropdown) {
               const isOpen = activeDropdown === idx;
               return (
@@ -145,14 +199,16 @@ export default function Header({ onToggleMobileDrawer }) {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button 
-                    className="flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-secondary-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                    type="button"
+                    onClick={() => setActiveDropdown(isOpen ? null : idx)}
+                    className="flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-secondary-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                   >
                     {link.label}
                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180 text-primary-600' : ''}`} />
                   </button>
 
                   {isOpen && (
-                    <div className="absolute top-full right-0 rtl:right-0 ltr:left-0 mt-1 w-52 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50 animate-in fade-in slide-in-from-top-2">
+                    <div className="absolute top-full right-0 rtl:right-0 ltr:left-0 mt-1 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50 animate-in fade-in slide-in-from-top-2">
                       {link.dropdown.map((sub, sIdx) => (
                         <Link
                           key={sIdx}
@@ -174,7 +230,7 @@ export default function Header({ onToggleMobileDrawer }) {
               <Link
                 key={idx}
                 to={link.to}
-                className={`relative px-3 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
+                className={`relative px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   isActive
                     ? 'text-primary-700 dark:text-secondary-400 bg-primary-50 dark:bg-slate-800/80 shadow-sm'
                     : 'text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-secondary-400 hover:bg-slate-100/70 dark:hover:bg-slate-800'
@@ -240,7 +296,7 @@ export default function Header({ onToggleMobileDrawer }) {
           {/* Mobile Drawer Hamburger */}
           <button
             onClick={onToggleMobileDrawer}
-            className="xl:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+            className="lg:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
             aria-label="Toggle menu"
           >
             <Menu className="w-5 h-5" />
